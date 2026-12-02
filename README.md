@@ -2,6 +2,8 @@
 
 A documented record of a Chrome Web Store review dispute over a free, open source WebAssembly browser extension. **Resolved October 14, 2026: Google reinstated Anaglyphohol 4.0.0 and it is live on the store.**
 
+**December 2, 2026: the first update after that, 4.0.2, was rejected for the same reason.** Same permissions, used the same way, as the 4.0.0 build Google reinstated. An appeal is pending. See [December 2026](#december-2026-the-same-rejection-for-an-update).
+
 [Anaglyphohol](https://github.com/LostBeard/AnaglyphoholV2) turns the videos and images on web pages into 3D as you browse. It is free on every site, has no account, no ads, no tracking, and sends nothing anywhere: the depth AI runs on your own graphics card. The full source is public.
 
 Version 4.0.0 was submitted to the Chrome Web Store in October 2026. It was rejected twice and two appeals were denied. On October 14, after a third look, Google accepted the same 4.0.0 build it had rejected, and Chrome Web Store Developer Support wrote: "We took a closer look at your item again and found it to be compliant with our policies. Your item has been reinstated." The email did not say what changed, so this record does not claim to know.
@@ -31,6 +33,9 @@ Every claim below links to the source code, the commit history, or the verbatim 
 | Oct 13, 2026 19:17 | **Microsoft Edge Add-ons publishes** Anaglyphohol 4.0.0, the same package. Edge never rejected it. |
 | Oct 14, 2026 08:30 | **Published.** Google's automated notice: version 4.0.0, visibility Public. |
 | Oct 14, 2026 08:40 | **Reinstated.** "We took a closer look at your item again and found it to be compliant with our policies." Google apologizes for the inconvenience. |
+| Dec 2, 2026 | 4.0.2 submitted: fixes for a bug that hid video thumbnails on some sites and for 3D views in scaled carousels, and updated libraries. Permissions unchanged from 4.0.0. Also submitted to Microsoft Edge Add-ons. |
+| Dec 2, 2026 16:24 | **Rejected** for "requesting but not using" `storage` and `offscreen`, the same notice as October 9 plus one new sentence: "Automated means were used to process the action taken against this item." |
+| Dec 2, 2026 | Appeal filed from the developer dashboard, citing the October appeal that reinstated the same permissions. |
 
 ## Rejection 1: "Keyword Spam" (Yellow Argon)
 
@@ -98,6 +103,21 @@ Every Chrome version of Anaglyphohol has requested `storage`. Every one before 4
 | 3.0.14 (Aug 2025) | JavaScript and HTML | `storage`, `offscreen` | literal `chrome.storage` | **Approved** |
 | 4.0.0 (Oct 2026) | .NET 10 Blazor WebAssembly | `storage`, `offscreen` | from WebAssembly, by name | Rejected twice as "not used", appeals denied twice, **reinstated Oct 14** |
 
+## December 2026: the same rejection for an update
+
+Anaglyphohol 4.0.2 was a bug-fix update: on one popular video site, video thumbnails disappeared while 3D was on, and 3D views on pictures in scaled carousels covered only part of the picture. Its manifest requests exactly what the reinstated 4.0.0 requests (`storage`, `offscreen`, access to all sites), and it uses them the same way, from WebAssembly.
+
+It was [rejected for "requesting but not using" both permissions](correspondence/2026-12-02-rejection-unused-permissions-again.md), the same finding Google withdrew on October 14. The notice now says so directly: "Automated means were used to process the action taken against this item." Every update goes through the same automated scan, and the October reinstatement did not carry over to the next version. The developer appealed the same day.
+
+### What 4.0.3 changes
+
+A store rejection that comes back on every update blocks every bug fix for a week or more, so the next version, 4.0.3, changes two things. Both are real changes in what the extension does, and both were made in response to the rejections:
+
+- **`offscreen` became an optional permission.** Only the opt-in, off-by-default Shared 3D converter uses it. 4.0.3 asks for it when the user turns that option on, and gives it back when it is turned off. This is the pattern Chrome's own documentation recommends for a permission only one optional feature needs, and it means an install no longer grants a permission the default configuration never uses. The interop library gained a permissions API for it ([SpawnDev.SpawnJS.BrowserExtension 2.2.8](https://github.com/LostBeard/SpawnDev.SpawnJS.BrowserExtension/commit/db86c07)).
+- **The content script reads the 3D settings before starting the WebAssembly runtime.** In a frame embedded in a page (ads, video players), 3D is often off. 4.0.3's `content.js` reads the setting with `chrome.storage.sync` first and does not start .NET in that frame until 3D is on there. Before, every embedded frame holding a picture or video started a whole .NET runtime even with 3D switched off. This code runs and changes behavior; it is not dead code written for a scanner. It also means `chrome.storage` now appears in the extension's JavaScript.
+
+4.0.3 was tested on every site the extension recommends, with the exact package that will be uploaded ([AnaglyphoholV2 360f96b](https://github.com/LostBeard/AnaglyphoholV2/commit/360f96b)). It goes to the Chrome Web Store and Edge Add-ons after the 4.0.2 appeal is answered.
+
 ## What the record shows
 
 - Chrome supports WebAssembly in Manifest V3 extensions, and its content security policy has a setting (`wasm-unsafe-eval`) made for it.
@@ -106,18 +126,19 @@ Every Chrome version of Anaglyphohol has requested `storage`. Every one before 4
 - Google's own AI described the review as a "naive static string-matching analyzer" that only clears the build if JavaScript names the API, and advised faking that JavaScript ([evidence](evidence/gemini-workaround.md)).
 - Microsoft Edge Add-ons published the same 4.0.0 package on October 13 without a rejection.
 - On October 14, Google looked again and accepted the same 4.0.0 build it had rejected. No changes were requested.
+- On December 2, the automated review rejected the next update, 4.0.2, for the same permissions, used the same way.
 
 An extension written in C#, Rust, Go, C++ or any other language that compiles to WebAssembly can use exactly the APIs it declares and still be rejected by a scan that only reads JavaScript. Versions 1 and 2 of Anaglyphohol got through. Version 4 did not, until the second look. This record does not know whether the scan itself changed. A developer who hits the same rejection has this evidence that the appeal can succeed, and what to send.
 
 ## The cost
 
 - **Users.** Chrome users stayed on 3.0.14 for a week, without 4.0.0's new engine, its video depth model that stops scenes from flickering, cleaner edges, or the removal of every time limit (4.0.0 is free on every site).
-- **The developer.** A solo developer spent days answering form letters instead of building software. See [THE-WORK.md](THE-WORK.md).
+- **The developer.** Days went into answering form letters instead of building software, and every update now starts with the same scan. See [THE-WORK.md](THE-WORK.md).
 - **Everyone else.** Any extension that calls extension APIs from WebAssembly through an interop layer can hit the same rejection.
 
 ## What was not done
 
-The obvious workaround is to add a JavaScript file that names `chrome.storage` and `chrome.offscreen` literally, only so that a text search finds them. That would change nothing about what the extension does. It was not done, and the extension was reinstated without it.
+The obvious workaround is to add a JavaScript file that names `chrome.storage` and `chrome.offscreen` literally, only so that a text search finds them. That would change nothing about what the extension does. It was not done, and the extension was reinstated without it. 4.0.3 does not do it either: its new `chrome.storage` call is working code (see [What 4.0.3 changes](#what-403-changes)), and `offscreen` is no longer requested at install at all.
 
 That workaround came from Google's own AI. Asked about the rejection, Gemini described the review as a "naive static string-matching analyzer" and recommended what it called "The Canary String Trick (Easiest Bypass)": dead code inside `if (false)` that names `chrome.storage` and `chrome.offscreen`, so "the scanner will see them and clear the build" ([Gemini's reply](evidence/gemini-workaround.md)). Claude, the AI the developer builds with, pointed out that this would likely make things worse: code that exists only to pass a scan looks like an attempt to mislead the review if a reviewer ever notices it.
 
@@ -129,7 +150,7 @@ That workaround came from Google's own AI. Asked about the rejection, Gemini des
 
 ## Support the developer
 
-Anaglyphohol is free, with no ads, no tracking and no subscription, and it will stay that way. It is built by one developer, along with the open source libraries it runs on. If it is worth something to you, sponsoring or a one-time donation directly funds more of this work.
+Anaglyphohol is free, with no ads, no tracking and no subscription, and it will stay that way. It is built by the SpawnDev development team, along with the open source libraries it runs on. If it is worth something to you, sponsoring or a one-time donation directly funds more of this work.
 
 [![GitHub Sponsor](https://img.shields.io/github/sponsors/LostBeard?label=Sponsor&logo=GitHub&color=%23fe8e86)](https://github.com/sponsors/LostBeard)
 [![Donate](https://img.shields.io/badge/Donate-PayPal-green.svg)](https://www.paypal.com/cgi-bin/webscr?cmd=_s-xclick&hosted_button_id=2F6VANCK2EMEY)
@@ -137,6 +158,7 @@ Anaglyphohol is free, with no ads, no tracking and no subscription, and it will 
 ## Sources
 
 - Anaglyphohol 4.0.0 source: [LostBeard/AnaglyphoholV2](https://github.com/LostBeard/AnaglyphoholV2) (commit [11b6484](https://github.com/LostBeard/AnaglyphoholV2/tree/11b6484e1383bbd9195a2029983a2794f80a755d) is the submitted build)
+- Anaglyphohol 4.0.2 (rejected December 2): commit [5802a65](https://github.com/LostBeard/AnaglyphoholV2/tree/5802a65). 4.0.3: commit [360f96b](https://github.com/LostBeard/AnaglyphoholV2/tree/360f96b).
 - Interop library: [LostBeard/SpawnDev.SpawnJS.BrowserExtension](https://github.com/LostBeard/SpawnDev.SpawnJS.BrowserExtension) (commit [05a55d0](https://github.com/LostBeard/SpawnDev.SpawnJS.BrowserExtension/tree/05a55d04e820c69a2f2e66c9ede51d18431a3428), version 2.2.2)
 - Version 1: [LostBeard/Anaglyphohol](https://github.com/LostBeard/Anaglyphohol)
 - Chrome Web Store listing: [Anaglyphohol](https://chromewebstore.google.com/detail/anaglyphohol/fjbffnhfchidmfcbecccnmdedjahankc) (version 4.0.0, updated October 14, 2026)
@@ -146,4 +168,4 @@ Google support staff are not named here. Their emails were signed "Chrome Web St
 
 ---
 
-Todd Tanner ([@LostBeard](https://github.com/LostBeard)), October 14, 2026
+Todd Tanner ([@LostBeard](https://github.com/LostBeard)), October 14, 2026. Updated December 2, 2026.
