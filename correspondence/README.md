@@ -15,6 +15,7 @@ The emails between the developer and the Chrome Web Store about Anaglyphohol 4.0
 | Oct 14, 2026 | Google | [Item successfully published (4.0.0)](2026-10-14-item-published.md) |
 | Oct 14, 2026 | Google | [Appeal resolved: the item has been reinstated](2026-10-14-appeal-reinstated.md) |
 | Dec 2, 2026 | Google | [Rejection 3: 4.0.2 rejected for "requesting but not using" storage and offscreen again (Purple Potassium)](2026-12-02-rejection-unused-permissions-again.md) |
-| Dec 2, 2026 | Developer | Appeal filed from the Developer Dashboard, citing the October appeal (case 6-2323000042053) |
+| Dec 2, 2026 | Developer | [Appeal: the same permissions found compliant in October (case 6-2323000042053), with file and line references](2026-12-02-developer-appeal.md), sent as an email reply to the notice. Not filed through the Developer Dashboard's Appeal button, which the notice asks for. |
+| Dec 12, 2026 | Google | No reply (the emailed appeal most likely never reached a reviewer). The Developer Dashboard lists 4.0.2 as "Rejected". |
 
 The October 9 appeal was filed through the Appeal button in the Developer Dashboard, as the rejection email instructs.

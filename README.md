@@ -2,7 +2,9 @@
 
 A documented record of a Chrome Web Store review dispute over a free, open source WebAssembly browser extension. **Resolved October 14, 2026: Google reinstated Anaglyphohol 4.0.0 and it is live on the store.**
 
-**December 2, 2026: the first update after that, 4.0.2, was rejected for the same reason.** Same permissions, used the same way, as the 4.0.0 build Google reinstated. An appeal is pending. See [December 2026](#december-2026-the-same-rejection-for-an-update).
+**December 2, 2026: the first update after that, 4.0.2, was rejected for the same reason.** Same permissions, used the same way, as the 4.0.0 build Google reinstated. The developer's appeal that day was sent as an email reply to the rejection notice, not through the Appeal button in the Developer Dashboard that the notice asks appeals to use, so it most likely never reached a reviewer: that was the developer's mistake, not Google's. Microsoft Edge Add-ons published the same update on December 6. **On December 12, 4.0.3 was submitted** to both stores: the version that asks for `offscreen` only when the user turns on the feature that needs it. See [December 2026](#december-2026-the-same-rejection-for-an-update).
+
+*Correction, December 12: earlier versions of this record said the December 2 appeal was filed from the Developer Dashboard. It was not; it was sent as a reply to the notice's email.*
 
 [Anaglyphohol](https://github.com/LostBeard/AnaglyphoholV2) turns the videos and images on web pages into 3D as you browse. It is free on every site, has no account, no ads, no tracking, and sends nothing anywhere: the depth AI runs on your own graphics card. The full source is public.
 
@@ -35,7 +37,9 @@ Every claim below links to the source code, the commit history, or the verbatim 
 | Oct 14, 2026 08:40 | **Reinstated.** "We took a closer look at your item again and found it to be compliant with our policies." Google apologizes for the inconvenience. |
 | Dec 2, 2026 | 4.0.2 submitted: fixes for a bug that hid video thumbnails on some sites and for 3D views in scaled carousels, and updated libraries. Permissions unchanged from 4.0.0. Also submitted to Microsoft Edge Add-ons. |
 | Dec 2, 2026 16:24 | **Rejected** for "requesting but not using" `storage` and `offscreen`, the same notice as October 9 plus one new sentence: "Automated means were used to process the action taken against this item." |
-| Dec 2, 2026 | Appeal filed from the developer dashboard, citing the October appeal that reinstated the same permissions. |
+| Dec 2, 2026 16:41 | The developer [replies to the notice by email](correspondence/2026-12-02-developer-appeal.md) with an appeal, citing the October appeal (case 6-2323000042053) that reinstated the same permissions, with file and line references. The notice says appeals go through the Appeal button in the Developer Dashboard; it was not used. |
+| Dec 6, 2026 | **Microsoft Edge Add-ons publishes** the update submitted December 2. Edge did not reject it. |
+| Dec 12, 2026 | No reply to the emailed appeal (most likely it never reached a reviewer, see above); the Developer Dashboard lists 4.0.2 as "Rejected". 4.0.3 submitted to the Chrome Web Store and to Microsoft Edge Add-ons. |
 
 ## Rejection 1: "Keyword Spam" (Yellow Argon)
 
@@ -107,7 +111,7 @@ Every Chrome version of Anaglyphohol has requested `storage`. Every one before 4
 
 Anaglyphohol 4.0.2 was a bug-fix update: on one popular video site, video thumbnails disappeared while 3D was on, and 3D views on pictures in scaled carousels covered only part of the picture. Its manifest requests exactly what the reinstated 4.0.0 requests (`storage`, `offscreen`, access to all sites), and it uses them the same way, from WebAssembly.
 
-It was [rejected for "requesting but not using" both permissions](correspondence/2026-12-02-rejection-unused-permissions-again.md), the same finding Google withdrew on October 14. The notice now says so directly: "Automated means were used to process the action taken against this item." Every update goes through the same automated scan, and the October reinstatement did not carry over to the next version. The developer appealed the same day.
+It was [rejected for "requesting but not using" both permissions](correspondence/2026-12-02-rejection-unused-permissions-again.md), the same finding Google withdrew on October 14. The notice now says so directly: "Automated means were used to process the action taken against this item." Every update goes through the same automated scan, and the October reinstatement did not carry over to the next version. The developer [wrote an appeal the same day](correspondence/2026-12-02-developer-appeal.md), citing the October case and the exact files and lines that use each permission, but sent it as a reply to the notice's email instead of through the Appeal button in the Developer Dashboard, which is where the notice says appeals go. It had no answer by December 12, most likely because it never reached a reviewer. That was the developer's mistake. Microsoft Edge Add-ons published the same update on December 6.
 
 ### What 4.0.3 changes
 
@@ -116,7 +120,7 @@ A store rejection that comes back on every update blocks every bug fix for a wee
 - **`offscreen` became an optional permission.** Only the opt-in, off-by-default Shared 3D converter uses it. 4.0.3 asks for it when the user turns that option on, and gives it back when it is turned off. This is the pattern Chrome's own documentation recommends for a permission only one optional feature needs, and it means an install no longer grants a permission the default configuration never uses. The interop library gained a permissions API for it ([SpawnDev.SpawnJS.BrowserExtension 2.2.8](https://github.com/LostBeard/SpawnDev.SpawnJS.BrowserExtension/commit/db86c07)).
 - **The content script reads the 3D settings before starting the WebAssembly runtime.** In a frame embedded in a page (ads, video players), 3D is often off. 4.0.3's `content.js` reads the setting with `chrome.storage.sync` first and does not start .NET in that frame until 3D is on there. Before, every embedded frame holding a picture or video started a whole .NET runtime even with 3D switched off. This code runs and changes behavior; it is not dead code written for a scanner. It also means `chrome.storage` now appears in the extension's JavaScript.
 
-4.0.3 was tested on every site the extension recommends, with the exact package that will be uploaded ([AnaglyphoholV2 360f96b](https://github.com/LostBeard/AnaglyphoholV2/commit/360f96b)). It goes to the Chrome Web Store and Edge Add-ons after the 4.0.2 appeal is answered.
+4.0.3 was meant to follow the 4.0.2 appeal. With 4.0.2 still rejected on December 12, 4.0.3 was submitted instead, so the bug fixes 4.0.2 carried reach Chrome users. It also carries every fix made in the libraries it uses since December 2, and it was tested on every site the extension recommends with the exact package that was uploaded ([AnaglyphoholV2 cc724b8](https://github.com/LostBeard/AnaglyphoholV2/commit/cc724b8)).
 
 ## What the record shows
 
@@ -158,7 +162,7 @@ Anaglyphohol is free, with no ads, no tracking and no subscription, and it will 
 ## Sources
 
 - Anaglyphohol 4.0.0 source: [LostBeard/AnaglyphoholV2](https://github.com/LostBeard/AnaglyphoholV2) (commit [11b6484](https://github.com/LostBeard/AnaglyphoholV2/tree/11b6484e1383bbd9195a2029983a2794f80a755d) is the submitted build)
-- Anaglyphohol 4.0.2 (rejected December 2): commit [5802a65](https://github.com/LostBeard/AnaglyphoholV2/tree/5802a65). 4.0.3: commit [360f96b](https://github.com/LostBeard/AnaglyphoholV2/tree/360f96b).
+- Anaglyphohol 4.0.2 (rejected December 2): commit [5802a65](https://github.com/LostBeard/AnaglyphoholV2/tree/5802a65). 4.0.3 (submitted December 12): commit [cc724b8](https://github.com/LostBeard/AnaglyphoholV2/tree/cc724b8).
 - Interop library: [LostBeard/SpawnDev.SpawnJS.BrowserExtension](https://github.com/LostBeard/SpawnDev.SpawnJS.BrowserExtension) (commit [05a55d0](https://github.com/LostBeard/SpawnDev.SpawnJS.BrowserExtension/tree/05a55d04e820c69a2f2e66c9ede51d18431a3428), version 2.2.2)
 - Version 1: [LostBeard/Anaglyphohol](https://github.com/LostBeard/Anaglyphohol)
 - Chrome Web Store listing: [Anaglyphohol](https://chromewebstore.google.com/detail/anaglyphohol/fjbffnhfchidmfcbecccnmdedjahankc) (version 4.0.0, updated October 14, 2026)
@@ -168,4 +172,4 @@ Google support staff are not named here. Their emails were signed "Chrome Web St
 
 ---
 
-Todd Tanner ([@LostBeard](https://github.com/LostBeard)), October 14, 2026. Updated December 2, 2026.
+Todd Tanner ([@LostBeard](https://github.com/LostBeard)), October 14, 2026. Updated December 12, 2026.

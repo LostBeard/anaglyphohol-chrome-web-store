@@ -90,6 +90,6 @@ and translations, if any, are non-binding and for reference only.
 
 - The same two permissions, used the same way, were [found compliant and reinstated](2026-10-14-appeal-reinstated.md) on October 14 for 4.0.0. 4.0.2 changes neither the permissions nor how they are used.
 - `storage` saves every user setting. `offscreen` runs the Shared 3D converter option. See the [main README](../README.md#december-2026-the-same-rejection-for-an-update).
-- The developer appealed the same day from the Developer Dashboard, citing the October appeal (case 6-2323000042053).
+- The developer [wrote an appeal the same day](2026-12-02-developer-appeal.md), citing the October appeal (case 6-2323000042053), but sent it as a reply to this email instead of using the Appeal button in the Developer Dashboard that the notice above asks for. (Corrected December 12: this line said earlier that it was filed from the Developer Dashboard.)
 
 Back to [all correspondence](README.md)
