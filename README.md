@@ -161,7 +161,7 @@ That workaround came from Google's own AI. Asked about the rejection, Gemini des
 
 - [Chrome Web Store](https://chromewebstore.google.com/detail/anaglyphohol/fjbffnhfchidmfcbecccnmdedjahankc)
 - [Microsoft Edge Add-ons](https://microsoftedge.microsoft.com/addons/detail/anaglyphohol/njohkaaolgfakmollkfjikipedmlapog)
-- [GitHub release](https://github.com/LostBeard/AnaglyphoholV2/releases/tag/v4.0.0), with [install steps for Chrome, Edge and Firefox](INSTALL.md)
+- [GitHub release 4.0.3](https://github.com/LostBeard/AnaglyphoholV2/releases/tag/v4.0.3), with [install steps for Chrome, Edge and Firefox](INSTALL.md)
 
 ## Support the developer
 
