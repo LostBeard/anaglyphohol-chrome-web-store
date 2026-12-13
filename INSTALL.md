@@ -1,6 +1,8 @@
 # Install Anaglyphohol 4.0.0 from GitHub
 
-Anaglyphohol 4.0.0 is on the [Chrome Web Store](https://chromewebstore.google.com/detail/anaglyphohol/fjbffnhfchidmfcbecccnmdedjahankc) (reinstated October 14, 2026), and it is also published on GitHub. These are the same files that were submitted to the store. Use this page for Edge, Brave, Opera, Vivaldi, Firefox, or if you prefer to install from a folder.
+The current version, Anaglyphohol 4.0.3, is on the [Chrome Web Store](https://chromewebstore.google.com/detail/anaglyphohol/fjbffnhfchidmfcbecccnmdedjahankc) (published December 13, 2026) and [Microsoft Edge Add-ons](https://microsoftedge.microsoft.com/addons/detail/anaglyphohol/njohkaaolgfakmollkfjikipedmlapog) (published December 12, 2026). Installing from a store is the easiest way, and the store keeps it updated.
+
+Anaglyphohol 4.0.0 is also published on GitHub. These are the same files that were submitted to the store in October. Use this page for Edge, Brave, Opera, Vivaldi, Firefox, or if you prefer to install from a folder.
 
 **Download:** [Anaglyphohol 4.0.0 release](https://github.com/LostBeard/AnaglyphoholV2/releases/tag/v4.0.0)
 
